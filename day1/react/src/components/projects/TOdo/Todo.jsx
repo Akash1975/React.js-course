@@ -1,24 +1,35 @@
+
 import { useState, useEffect } from 'react';
-import { MdDeleteForever, MdDeleteOutline, MdDone } from 'react-icons/md';
-import { LiaUndoAltSolid } from 'react-icons/lia';
-import './todo.css'
+import './todo.css';
+
 import { Form } from './Form';
+import { MdDeleteForever, MdDone } from 'react-icons/md';
+import { LiaUndoAltSolid } from 'react-icons/lia';
+
+const todoKey = "reactTodo"
 
 export const Todo = () => {
 
+    const [task, setTask] = useState(() => {
+        const rawTodo = localStorage.getItem(todoKey);
 
-    const [task, setTask] = useState([]);
+        if (!rawTodo) return [];
+        return JSON.parse(rawTodo)
+    })
+
     const [dateTime, setDateTime] = useState("");
 
-    //^ Date and Time
+    // Date and Time
     useEffect(() => {
         const updateDateTime = () => {
             const now = new Date();
+
             const date = now.toLocaleDateString('en-GB', {
                 day: '2-digit',
                 month: '2-digit',
                 year: '2-digit',
             });
+
             const time = now.toLocaleTimeString();
 
             setDateTime(`${date} - ${time}`);
@@ -26,35 +37,41 @@ export const Todo = () => {
 
         updateDateTime();
 
-        setInterval(updateDateTime, 1000);
+        const interval = setInterval(updateDateTime, 1000);
+
+        return () => clearInterval(interval);
     }, []);
 
-    //! Complete Task
-    const handleComplete = (index) => {
+    // Save tasks to localStorage
+    useEffect(() => {
+        localStorage.setItem(todoKey, JSON.stringify(task));
+    }, [task]);
+
+    // Complete Task
+    const handleComplete = (id) => {
         setTask((prevTask) =>
-            prevTask.map((curTask, i) =>
-                i === index
-                    ? { ...curTask, completed: !curTask.completed }
+            prevTask.map((curTask) =>
+                curTask.id === id
+                    ? {
+                        ...curTask,
+                        completed: !curTask.completed
+                    }
                     : curTask
             )
         );
     };
 
-    //* Delete Task
-    const handleDelete = (value) => {
-        console.log(task);
-        console.log(value);
-
-        const deleteTask = task.filter((curTask) => { return curTask !== value });
-
-        setTask(deleteTask);
+    // Delete Task
+    const handleDelete = (id) => {
+        setTask((prevTask) =>
+            prevTask.filter((curTask) => curTask.id !== id)
+        );
     };
 
-    //todo Clear all Tasks 
-
+    // Clear All Tasks
     const clearAll = () => {
         setTask([]);
-    }
+    };
 
     return (
         <div className="todo-container">
@@ -64,43 +81,54 @@ export const Todo = () => {
 
                 <h2 className="datetime">{dateTime}</h2>
 
-                <Form task={task} setTask={setTask}/>
+                <Form task={task} setTask={setTask} />
 
                 <ul className="list">
-                    {task.map((curTask, index) => (
-                        <li key={index} className="todo-item">
+
+                    {task.map((curTask) => (
+                        <li key={curTask.id} className="todo-item">
 
                             <span className={curTask.completed ? "completed" : ""}>
-                                {curTask.text}
+                                {curTask.content}
                             </span>
 
                             <div className="todo-buttons">
 
                                 <button
+                                    type="button"
                                     className="complete-btn"
-                                    onClick={() => handleComplete(index)}
+                                    onClick={() => handleComplete(curTask.id)}
                                 >
-                                    {curTask.completed ? <LiaUndoAltSolid /> : <MdDone />}
+                                    {curTask.completed
+                                        ? <LiaUndoAltSolid />
+                                        : <MdDone />
+                                    }
                                 </button>
 
                                 <button
+                                    type="button"
                                     className="delete-btn"
-                                    onClick={() => handleDelete(curTask)}
+                                    onClick={() => handleDelete(curTask.id)}
                                 >
-                                    <MdDeleteForever width={'30px'} />
+                                    <MdDeleteForever />
                                 </button>
 
                             </div>
 
                         </li>
                     ))}
-                    {task.length > 0 && (
-                        <button className="clear-all-btn" onClick={clearAll}>
-                            Clear All
-                        </button>
-                    )}
 
                 </ul>
+
+                {task.length > 0 && (
+                    <button
+                        type="button"
+                        className="clear-all-btn"
+                        onClick={clearAll}
+                    >
+                        Clear All
+                    </button>
+                )}
 
             </div>
         </div>

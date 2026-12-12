@@ -1,40 +1,45 @@
-import React, { useState } from 'react'
 
-export const Form = ({task, setTask}) => {
+import React, { useState } from 'react';
+
+export const Form = ({ task, setTask }) => {
     const [inputVal, setInputVal] = useState("");
-
-    const handleInputChange = (value) => {
-        setInputVal(value);
-    };
 
     const handleFormSubmit = (e) => {
         e.preventDefault();
 
-        if (!inputVal.trim()) return;
+        const trimmedValue = inputVal.trim();
+
+        if (!trimmedValue) return;
+
+        const isDuplicate = task.some(
+            (curTask) => curTask.content === trimmedValue
+        );
+
+        if (isDuplicate) return;
 
         setTask((prevTask) => [
             ...prevTask,
-            { text: inputVal, completed: false }
+            {
+                id: Date.now(),
+                content: trimmedValue,
+                completed: false
+            }
         ]);
 
         setInputVal("");
     };
 
     return (
-        <>
-            <form className="todo-form" onSubmit={handleFormSubmit}>
-                <input
-                    type="text"
-                    placeholder="Enter the Todo"
-                    required
-                    value={inputVal}
-                    onChange={(event) =>
-                        handleInputChange(event.target.value)
-                    }
-                />
+        <form className="todo-form" onSubmit={handleFormSubmit}>
+            <input
+                type="text"
+                placeholder="Enter the Todo"
+                required
+                value={inputVal}
+                onChange={(e) => setInputVal(e.target.value)}
+            />
 
-                <button type="submit">Add</button>
-            </form>
-        </>
-    )
-}
+            <button type="submit">Add</button>
+        </form>
+    );
+};
