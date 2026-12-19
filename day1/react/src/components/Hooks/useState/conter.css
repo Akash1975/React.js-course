@@ -1,0 +1,93 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    /* background: linear-gradient(135deg, #667eea, #764ba2); */
+}
+
+#root {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.counter-container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.counter-card {
+    width: 380px;
+    padding: 40px 30px;
+    text-align: center;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+}
+
+.counter-card h1 {
+    font-size: 30px;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #888;
+    font-size: 15px;
+    margin-bottom: 30px;
+}
+
+.count-display {
+    font-size: 65px;
+    font-weight: bold;
+    color: #667eea;
+    background: #f1f2ff;
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 30px;
+}
+
+.button-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.button-group button {
+    padding: 13px;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: bold;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.increment {
+    background: #28a745;
+}
+
+.decrement {
+    background: #dc3545;
+}
+
+.reset {
+    background: #667eea;
+}
+
+.button-group button:hover {
+    transform: translateY(-3px);
+    opacity: 0.9;
+}
+
+.button-group button:active {
+    transform: scale(0.97);
+}
