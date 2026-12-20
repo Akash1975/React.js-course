@@ -7,7 +7,6 @@ import ContactForm from './components/Hooks/useState/ContactForm'
 import { Counter } from './components/Hooks/useState/Index'
 import { LoginForm } from './components/Hooks/useState/LoginForm'
 import { Registeration } from './components/Hooks/useState/Registeration'
-import Pokemon from './components/projects/Pokemon/pokemon'
 
 
 export const App = () => {
@@ -27,9 +26,8 @@ export const App = () => {
 
       {/* <CleanUpEffect /> */}
 
-      {/* <NOtToFetchAPI /> */}
+      <NOtToFetchAPI />
 
-      <Pokemon />
 
     </>
   )
