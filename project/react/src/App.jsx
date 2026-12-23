@@ -1,5 +1,5 @@
 import './App.css'
-import { Pokemon } from './components/projects/Pokemon'
+import { Pokemon } from './components/projects/pokemon/Pokemon'
 
 function App() {
 
