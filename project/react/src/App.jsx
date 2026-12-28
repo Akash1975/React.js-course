@@ -10,6 +10,8 @@ import Contact from './components/projects/navbar/pages/Contact';
 import { ErrorPage } from './components/projects/navbar/pages/ErrorPage';
 import { GetMoviesData } from './components/projects/navbar/api/GetAPIData';
 import { PageLoader } from './components/Layout/Loading';
+import { MoviesDetails } from './components/projects/navbar/UI/MoviesDetails';
+import { GetMoviesDetails } from './components/projects/navbar/api/GetMoviesDetails';
 
 // Temporary loader for testing
 <PageLoader />
@@ -36,6 +38,12 @@ function App() {
           path: 'movies',
           element: <Movies />,
           loader: GetMoviesData
+        },
+        {
+          path: 'movie/:movieID',
+          element: <MoviesDetails />,
+          loader: GetMoviesDetails
+
         },
         {
           path: 'contact',

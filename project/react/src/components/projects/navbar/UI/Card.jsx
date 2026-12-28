@@ -1,3 +1,4 @@
+import { NavLink } from 'react-router-dom';
 import '../style/card.css'
 
 export const Card = ({ curMovie }) => {
@@ -22,9 +23,11 @@ export const Card = ({ curMovie }) => {
                     <span>Type:</span> {curMovie.Type}
                 </p>
 
-                <button className="movie-btn">
-                    Watch Now
-                </button>
+                <NavLink to={`/movie/${curMovie.imdbID}`}>
+                    <button className="movie-btn">
+                        Watch Now
+                    </button>
+                </NavLink>
             </div>
 
         </li>
