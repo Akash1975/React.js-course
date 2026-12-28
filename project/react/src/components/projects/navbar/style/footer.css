@@ -1,0 +1,149 @@
+.footer {
+    width: 100%;
+    background-color: #292a2e;
+    color: #d5d5d5;
+    margin-top: 30px;
+    border-radius: 5px 5px 0 0;
+}
+
+/* Main Footer Container */
+.footer-container {
+    max-width: 1350px;
+    margin: 0 auto;
+    padding: 30px 30px 20px;
+
+    display: grid;
+    grid-template-columns: 2.5fr 0.8fr 0.8fr 1fr;
+    gap: 40px;
+}
+
+/* About Section */
+.footer-logo {
+    font-size: 22px;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 12px;
+}
+
+.footer-about p,
+.footer-newsletter p {
+    font-size: 13px;
+    line-height: 1.4;
+    color: #bdbdc2;
+    margin-bottom: 12px;
+}
+
+/* Payment Methods */
+.payment-methods {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 15px;
+    cursor: pointer;
+}
+
+.payment-methods span {
+    background-color: white;
+    color: #292a2e;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 3px 5px;
+    border-radius: 2px;
+}
+
+/* Footer Links */
+.footer-links h3,
+.footer-newsletter h3 {
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+.footer-links {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.footer-links a {
+    text-decoration: none;
+    color: #bdbdc2;
+    font-size: 13px;
+    transition: 0.3s ease;
+}
+
+.footer-links a:hover {
+    color: white;
+    padding-left: 5px;
+}
+
+/* Newsletter */
+.footer-newsletter p {
+    margin-bottom: 12px;
+}
+
+.footer-newsletter input {
+    width: 100%;
+    max-width: 250px;
+    padding: 10px;
+    background-color: #202125;
+    border: none;
+    border-bottom: 2px solid #aaa;
+    outline: none;
+    color: white;
+    font-size: 13px;
+}
+
+.footer-newsletter input::placeholder {
+    color: #85858b;
+}
+
+.footer-newsletter input:focus {
+    border-bottom-color: white;
+}
+
+/* Bottom Footer */
+.footer-bottom {
+    width: 100%;
+    border-top: 1px solid #414247;
+    padding: 12px 15px;
+    text-align: center;
+}
+
+.footer-bottom p {
+    color: #62636a;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+    margin: 0;
+}
+
+/* Responsive Design */
+@media (max-width: 900px) {
+    .footer-container {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 30px;
+        padding: 25px 25px 20px;
+    }
+}
+
+@media (max-width: 550px) {
+    .footer-container {
+        grid-template-columns: 1fr;
+        padding: 25px 20px;
+        gap: 25px;
+    }
+
+    .footer-newsletter input {
+        max-width: 100%;
+    }
+
+    .footer-bottom {
+        padding: 10px;
+    }
+
+    .footer-bottom p {
+        font-size: 12px;
+    }
+}

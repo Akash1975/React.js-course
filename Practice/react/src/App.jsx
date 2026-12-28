@@ -1,36 +1,52 @@
+import { createBrowserRouter, createRoutesFromElements, Route, RouterProvider } from 'react-router-dom'
 import './App.css'
-import { ReactUseEffect } from './components/Hooks/useEffect'
-import CleanUpEffect from './components/Hooks/useEffect/CleanUpEffect'
-import EffectChallenge from './components/Hooks/useEffect/EffectChallenge'
-import NOtToFetchAPI from './components/Hooks/useEffect/NOtToFetchAPI'
-import ContactForm from './components/Hooks/useState/ContactForm'
-import { Counter } from './components/Hooks/useState/Index'
-import { LoginForm } from './components/Hooks/useState/LoginForm'
-import { Registeration } from './components/Hooks/useState/Registeration'
+import { Provider } from './components/context/Context'
+import { ThemeProvide, Toggle } from './components/context/DarkLight'
+import Home from './components/context/Home'
+import { Reducer } from './components/Hooks/useReducer/Reducer'
+import { Todo } from './components/projects/Todo/Todo'
+import Handletoggle from './components/projects/Toggle/Toggle'
+import AppLayout from './components/layout/AppLayout'
 
 
 export const App = () => {
+
+  const router = createBrowserRouter([
+    {
+      path: "/",
+      element: < AppLayout />,
+      children: [
+        {
+          path: '/',
+          element: <Home />
+        },
+        {
+          path: '/theme',
+          element: <ThemeProvide />
+        },
+        {
+          path: '/todo',
+          element: <Todo />
+        },
+        {
+          path: '/toggle',
+          element: <Handletoggle />
+        }
+      ]
+    }
+  ]);
+
+  // const router = createBrowserRouter(
+  //   createRoutesFromElements(
+  //     <Route >
+  //       <Route path='/' element={<Home />} />
+  //       <Route path='/toggle' element={<Handletoggle />} />
+  //     </Route>
+  //   )
+  // )
   return (
-    <>
-      {/* <Counter/> */}
-
-      {/* <Registeration/> */}
-
-      {/* <LoginForm/> */}
-
-      {/* <ContactForm/> */}
-
-      {/* <ReactUseEffect/> */}
-
-      {/* <EffectChallenge/> */}
-
-      {/* <CleanUpEffect /> */}
-
-      <NOtToFetchAPI />
-
-
-    </>
-  )
+    <RouterProvider router={router} />
+  );
 }
 
 export default App

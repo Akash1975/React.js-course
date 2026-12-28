@@ -1,0 +1,27 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.movies-container {
+    width: 100%;
+    min-height: 100vh;
+    padding: 50px 7%;
+    background: #111827;
+}
+
+.movies-title {
+    text-align: center;
+    color: #ffffff;
+    font-size: 36px;
+    margin-bottom: 40px;
+    font-weight: 700;
+}
+
+.movies-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 30px;
+    list-style: none;
+}

@@ -1,0 +1,156 @@
+/* Main Header */
+
+.main-header {
+    width: 100%;
+    font-family: Arial, sans-serif;
+}
+
+/* Top Navbar */
+
+.top-navbar {
+    height: 55px;
+    background-color: #292929;
+    color: white;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+}
+
+.top-navbar p {
+    font-size: 14px;
+}
+
+.auth-links {
+    display: flex;
+    gap: 30px;
+}
+
+.auth-links a {
+    text-decoration: none;
+    color: #7775ff;
+    font-size: 14px;
+    transition: color 0.3s ease;
+}
+
+.auth-links a:hover {
+    color: white;
+}
+
+/* Main Navbar */
+
+.navbar {
+    min-height: 75px;
+    background-color: #ffffff;
+    padding: 0 15%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
+}
+
+/* Logo */
+
+.logo a {
+    font-size: 22px;
+    color: #7775b5;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+/* Navigation Links */
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-links li a {
+    position: relative;
+    display: inline-block;
+    font-weight: 800;
+    color: #222;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+
+    padding: 10px 0;
+    transition: color 0.3s ease;
+}
+
+/* Underline Animation */
+
+.nav-links li a::after {
+    content: "";
+    position: absolute;
+
+    left: 0;
+    bottom: 3px;
+
+    width: 0;
+    height: 2px;
+
+    background-color: #7775b5;
+    transition: width 0.3s ease;
+}
+
+/* Hover Effect Only */
+
+.nav-links li a:hover {
+    color: #7775b5;
+}
+
+.nav-links li a:hover::after {
+    width: 100%;
+}
+
+/* Remove NavLink Active Effect */
+
+.nav-links li a.active {
+    color: #de1111;
+}
+
+.nav-links li a.active::after {
+    width: 0;
+}
+
+/* Responsive Design */
+
+@media (max-width: 768px) {
+
+    .top-navbar {
+        padding: 0 15px;
+        justify-content: space-between;
+    }
+
+    .top-navbar p {
+        font-size: 11px;
+    }
+
+    .auth-links {
+        gap: 12px;
+    }
+
+    .navbar {
+        padding: 15px 20px;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .nav-links {
+        gap: 18px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .nav-links li a {
+        font-size: 12px;
+    }
+}

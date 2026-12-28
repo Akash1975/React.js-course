@@ -1,7 +1,7 @@
 import { useState } from "react";
 import './toggle.css'
 
-const Toggle = () => {
+const Handletoggle = () => {
 
     const [on, setOn] = useState(false);
 
@@ -18,4 +18,4 @@ const Toggle = () => {
     );
 };
 
-export default Toggle;
+export default Handletoggle;
