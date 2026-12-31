@@ -1,0 +1,154 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.post-container {
+    min-height: 100vh;
+    padding: 40px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    background: #f1f5f9;
+    list-style: none;
+}
+
+.post-card {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+    border: 1px solid #e2e8f0;
+}
+
+.post-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+}
+
+.post-user {
+    font-size: 14px;
+    color: #6366f1;
+    margin-bottom: 15px;
+}
+
+.post-title {
+    font-size: 21px;
+    color: #1e293b;
+    margin-bottom: 15px;
+    text-transform: capitalize;
+}
+
+.post-body {
+    font-size: 15px;
+    line-height: 1.7;
+    color: #64748b;
+}
+
+/* Tablet */
+@media (max-width: 992px) {
+    .post-container {
+        grid-template-columns: repeat(2, 1fr);
+        padding: 25px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    .post-container {
+        grid-template-columns: 1fr;
+        padding: 15px;
+    }
+}
+
+/* Input Field */
+input {
+    width: 100%;
+    max-width: 350px;
+    padding: 12px 16px;
+    font-size: 16px;
+    border: 2px solid #e2e8f0;
+    border-radius: 8px;
+    outline: none;
+    background: #ffffff;
+    color: #1e293b;
+    transition: 0.3s ease;
+}
+
+.form-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin: 30px auto;
+    width: 100%;
+}
+
+.form-container input {
+    width: 350px;
+}
+
+.form-container button {
+    margin: 0;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .form-container {
+        flex-direction: column;
+    }
+
+    .form-container input {
+        width: 90%;
+    }
+}
+
+input:focus {
+    border-color: #6366f1;
+    box-shadow: 0 0 8px rgba(99, 102, 241, 0.2);
+}
+
+input::placeholder {
+    color: #94a3b8;
+}
+
+/* Buttons */
+button {
+    padding: 12px 22px;
+    margin: 10px 6px;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+/* Edit Button */
+button:first-of-type {
+    background: #f59e0b;
+    color: white;
+}
+
+button:first-of-type:hover {
+    background: #d97706;
+    transform: translateY(-2px);
+}
+
+/* Submit Button */
+button:last-of-type {
+    background: #6366f1;
+    color: white;
+}
+
+button:last-of-type:hover {
+    background: #4f46e5;
+    transform: translateY(-2px);
+}
+
+/* Active Effect */
+button:active {
+    transform: scale(0.96);
+}
